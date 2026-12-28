@@ -1,6 +1,7 @@
 import { Closing } from '@/components/Closing';
 import { FlowLive } from '@/components/FlowLive';
 import { Hero } from '@/components/Hero';
+import { CaStrip } from '@/components/CaStrip';
 import { Markets } from '@/components/Markets';
 import { Nav } from '@/components/Nav';
 import { Rewards } from '@/components/Rewards';
@@ -13,6 +14,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <CaStrip />
         <Markets />
         <Simulator />
         <FlowLive />

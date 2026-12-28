@@ -104,7 +104,7 @@ export class QuoteError extends Error {}
 const sum = (xs: { amountUSD?: string }[] | undefined) => (xs ?? []).reduce((a, x) => a + Number(x.amountUSD || 0), 0);
 
 /** Kutipan harga LI.FI. Alamat pengirim dipakai agar transaksi siap ditandatangani. */
-export async function quote(p: { fromChain: number; toChain: number; from: Token; to: Token; amount: string; user: Address | null }): Promise<LQuote> {
+export async function quote(p: { fromChain: number; toChain: number; from: Token; to: Token; amount: string; user: Address | null; slippage?: number }): Promise<LQuote> {
   const q = new URLSearchParams({
     fromChain: String(p.fromChain),
     toChain: String(p.toChain),
@@ -112,7 +112,7 @@ export async function quote(p: { fromChain: number; toChain: number; from: Token
     toToken: p.to.addr,
     fromAmount: toUnits(p.amount, p.from.dec).toString(),
     fromAddress: p.user ?? '0x1111111111111111111111111111111111111111',
-    slippage: '0.005',
+    slippage: String(p.slippage ?? 0.005),
     order: 'CHEAPEST',
   });
   const r = await fetch(`${API}/quote?${q}`, { cache: 'no-store' });

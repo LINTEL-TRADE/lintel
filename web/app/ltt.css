@@ -1,0 +1,501 @@
+/* Terminal $LTT di halaman CA: statistik, grafik, beli/jual, transaksi langsung. */
+.lt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lt__panel {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #110f0e;
+  min-width: 0;
+}
+
+.lt__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 28px;
+  padding: 16px 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #110f0e;
+  overflow: hidden;
+}
+
+.lt__id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lt__id > img {
+  border-radius: 10px;
+}
+
+.lt__name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.lt__name span {
+  color: var(--orange);
+}
+
+.lt__sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.lt__px {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lt__px b {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lt__px span {
+  font-size: 13px;
+}
+
+.lt__px small {
+  color: var(--faint);
+}
+
+.lt__okb {
+  font-size: 11.5px;
+}
+
+.lt__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.lt__stats dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lt__stats dd {
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lt__stats small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+/* Garis tipis bawah: porsi transaksi beli vs jual 24 jam. */
+.lt__bs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 115, 97, 0.7);
+}
+
+.lt__bs i {
+  position: absolute;
+  inset: 0;
+  background: var(--up);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out);
+}
+
+.lt__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 10px;
+}
+
+.lt__cbox {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 4px;
+}
+
+.lt__tfs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 6px;
+}
+
+.lt__tfs button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--txt-2);
+}
+
+.lt__tfs [aria-pressed='true'] {
+  background: rgba(241, 239, 234, 0.08);
+  color: var(--chalk);
+}
+
+.lt__mode {
+  display: inline-flex;
+  margin-left: 8px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(241, 239, 234, 0.05);
+}
+
+.lt__mode button {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--txt-2);
+}
+
+.lt__mode [aria-pressed='true'] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.lt__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--dim);
+}
+
+.lt__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--up);
+  animation: ab-pulse 1.8s ease-in-out infinite;
+}
+
+.lt__chart {
+  position: relative;
+  height: 420px;
+  cursor: crosshair;
+}
+
+.lt__wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+/* Panel beli/jual. */
+.lt__swap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.lt__side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(241, 239, 234, 0.05);
+}
+
+.lt__side button {
+  height: 36px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--txt-2);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.lt__side [data-k='buy'][aria-selected='true'] {
+  background: var(--up);
+  color: #04140c;
+}
+
+.lt__side [data-k='sell'][aria-selected='true'] {
+  background: var(--down);
+  color: #fff;
+}
+
+.lt__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'lab lab'
+    'in tok';
+  align-items: center;
+  gap: 4px 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.lt__in:focus-within {
+  border-color: var(--orange);
+}
+
+.lt__in span {
+  grid-area: lab;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.lt__in input {
+  grid-area: in;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--chalk);
+  font-size: 24px;
+}
+
+.lt__in em {
+  grid-area: tok;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: rgba(241, 239, 234, 0.07);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lt__in em img {
+  border-radius: 50%;
+}
+
+.lt__quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lt__quick button {
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--dim);
+  transition:
+    border-color 140ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.lt__quick button:active {
+  transform: scale(0.96);
+}
+
+.lt__bal {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.lt__out {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(241, 239, 234, 0.04);
+}
+
+.lt__out > span {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.lt__out b {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.lt__out b[data-busy='1'] {
+  opacity: 0.5;
+}
+
+.lt__out b small {
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.lt__out > small {
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.lt__swap .sw__go {
+  width: 100%;
+}
+
+.lt__fine {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+/* Transaksi langsung. */
+.lt__h {
+  padding: 14px 16px 6px;
+}
+
+.lt__th,
+.lt__tr {
+  display: grid;
+  grid-template-columns: 64px 64px 1fr 1fr 1fr 1.2fr 1.2fr;
+  gap: 8px;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.lt__th {
+  height: 32px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom: 1px solid var(--line);
+}
+
+.lt__tb {
+  position: relative;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.lt__tr {
+  height: 36px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(241, 239, 234, 0.05);
+  transition: background-color 140ms ease;
+}
+
+.lt__tr[data-s='1'] > span:nth-child(2),
+.lt__tr[data-s='1'] > span:nth-child(3) {
+  color: var(--up);
+}
+
+.lt__tr[data-s='-1'] > span:nth-child(2),
+.lt__tr[data-s='-1'] > span:nth-child(3) {
+  color: var(--down);
+}
+
+.lt__tr > span:nth-child(2) {
+  font-weight: 700;
+}
+
+.lt__tr > span:last-child {
+  color: var(--dim);
+}
+
+/* Transaksi baru menyala sebentar (hanya warna latar, sekali). */
+.lt__tr[data-new='1'][data-s='1'] {
+  animation: lt-in-buy 1200ms ease-out;
+}
+
+.lt__tr[data-new='1'][data-s='-1'] {
+  animation: lt-in-sell 1200ms ease-out;
+}
+
+@keyframes lt-in-buy {
+  from {
+    background: rgba(125, 219, 163, 0.18);
+  }
+}
+
+@keyframes lt-in-sell {
+  from {
+    background: rgba(255, 115, 97, 0.18);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lt__tr:hover {
+    background: rgba(241, 239, 234, 0.04);
+  }
+  .lt__quick button:hover {
+    border-color: rgba(241, 239, 234, 0.3);
+  }
+}
+
+@media (max-width: 1100px) {
+  .lt__head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .lt__stats {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .lt__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ab__reel {
+    opacity: 0.6;
+  }
+  .lt__tfs {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .lt__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lt__chart {
+    height: 320px;
+  }
+  .lt__th,
+  .lt__tr {
+    grid-template-columns: 44px 44px 1fr 1fr 1.2fr;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .lt__th > span:nth-child(5),
+  .lt__tr > span:nth-child(5),
+  .lt__th > span:nth-child(7),
+  .lt__tr > span:nth-child(7) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt__live i,
+  .lt__tr[data-new='1'] {
+    animation: none;
+  }
+}

@@ -6,7 +6,7 @@ import { useWallet } from './wallet';
 import { toast } from './toast';
 import { balanceOf, execute, quote, type LQuote, type Token, type XStep } from './lifi';
 
-type QP = { fromChain: number; toChain: number; from: Token; to: Token; amount: string };
+type QP = { fromChain: number; toChain: number; from: Token; to: Token; amount: string; slippage?: number };
 
 /** Kutipan LI.FI setelah pengguna berhenti mengetik (tanpa polling, supaya hemat batas permintaan). */
 export function useLifiQuote(p: QP | null) {

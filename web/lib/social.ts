@@ -1,8 +1,8 @@
 // Tautan sosial dan halaman hukum. Alamatnya menyusul dari pemilik; kosong = belum ada.
 export const LINKS = {
-  x: '',
+  x: 'https://x.com/linteltrade',
   github: 'https://github.com/LINTEL-TRADE',
-  email: 'info@lintel.trade',
+  email: '',
   privacy: '',
   terms: '',
 };

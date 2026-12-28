@@ -7,6 +7,7 @@ import { BgVideo } from './BgVideo';
 import { Wordmark } from './Logo';
 import { Arrow } from './Nav';
 import { SocialRow } from './Social';
+import { CaCopy } from './CaCopy';
 import { hrefOf, LINKS } from '@/lib/social';
 
 export function Closing() {
@@ -35,6 +36,13 @@ export function Closing() {
             <Wordmark />
           </Link>
           <p className="ft__tag">{t('ft.tag')}</p>
+          <div className="ft__ca">
+            <p className="ft__h">{t('ft.ca')}</p>
+            <CaCopy />
+            <Link href="/ca" className="ft__calink">
+              {t('cas.go')} →
+            </Link>
+          </div>
           <SocialRow />
         </div>
         <nav className="ft__cols" aria-label="Footer">

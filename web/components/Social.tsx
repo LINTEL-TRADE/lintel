@@ -1,6 +1,6 @@
 import { hrefOf, LINKS } from '@/lib/social';
 
-// Logo resmi X dan GitHub digambar sebagai SVG sendiri (tanpa unduhan), ikon email sederhana.
+// Logo resmi X dan GitHub digambar sebagai SVG sendiri (tanpa unduhan).
 export function XLogo({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
@@ -20,20 +20,10 @@ export function GithubLogo({ size = 16 }: { size?: number }) {
   );
 }
 
-export function MailIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 const ext = (v: string) => (v.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
-/** Deret ikon sosial: X, GitHub, email. */
+/** Deret ikon sosial: X dan GitHub. */
 export function SocialRow({ className = '' }: { className?: string }) {
-  const mail = LINKS.email ? `mailto:${LINKS.email}` : '';
   return (
     <div className={`soc ${className}`}>
       <a href={hrefOf(LINKS.x)} aria-label="X" {...ext(LINKS.x)}>
@@ -41,9 +31,6 @@ export function SocialRow({ className = '' }: { className?: string }) {
       </a>
       <a href={hrefOf(LINKS.github)} aria-label="GitHub" {...ext(LINKS.github)}>
         <GithubLogo />
-      </a>
-      <a href={hrefOf(mail)} aria-label="Email">
-        <MailIcon />
       </a>
     </div>
   );
