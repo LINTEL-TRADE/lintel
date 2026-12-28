@@ -1,0 +1,222 @@
+/* Papan pasar: bagian terang di antara dua bagian gelap. */
+.mk {
+  --flash-up: var(--up-ink);
+  --flash-down: var(--down-ink);
+  background: var(--chalk);
+  color: var(--ink);
+  padding: clamp(72px, 8vw, 150px) var(--pad) clamp(56px, 6vw, 110px);
+  scroll-margin-top: 60px;
+}
+
+.mk .up {
+  color: var(--up-ink);
+}
+
+.mk .down {
+  color: var(--down-ink);
+}
+
+.mk__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+}
+
+.mk__live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(14px, 1.4vw, 24px);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(12, 12, 12, 0.56);
+}
+
+.mk__live .pulse {
+  background: var(--up-ink);
+}
+
+.mk__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 12, 12, 0.07);
+}
+
+.mk__tabs button {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(12, 12, 12, 0.6);
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.mk__tabs button:active {
+  transform: scale(0.97);
+}
+
+.mk__tabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.mk__table {
+  margin-top: clamp(32px, 3.6vw, 64px);
+  border-top: 1px solid var(--ink);
+}
+
+.mk__row {
+  display: grid;
+  grid-template-columns: minmax(200px, 2.2fr) 1.2fr 0.9fr 1.6fr 1fr 1fr 40px;
+  align-items: center;
+  gap: 0 clamp(12px, 2vw, 36px);
+  min-height: 78px;
+  padding: 0 clamp(6px, 0.8vw, 16px);
+  border-bottom: 1px solid var(--line-ink);
+  font-size: clamp(16px, 1.15vw, 20px);
+  transition: background-color 140ms ease;
+}
+
+.mk__row > * {
+  text-align: right;
+}
+
+.mk__row > :first-child {
+  text-align: left;
+}
+
+.mk__row--head {
+  min-height: 46px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(12, 12, 12, 0.5);
+}
+
+.mk__row--wait {
+  opacity: 0.5;
+}
+
+.mk__m {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mk__m b {
+  font-weight: 650;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+}
+
+.mk__m i {
+  font-style: normal;
+  color: rgba(12, 12, 12, 0.5);
+  font-size: 0.82em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mk__p {
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+/* Posisi harga sekarang di antara terendah dan tertinggi 24 jam. */
+.mk__range {
+  position: relative;
+  height: 2px;
+  margin: 0 6px;
+  background: rgba(12, 12, 12, 0.16);
+}
+
+.mk__range i {
+  position: absolute;
+  inset: -4px 0;
+  transition: transform 500ms var(--ease-in-out);
+}
+
+.mk__range i::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.mk__go {
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0.28;
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk__tabs button:not([aria-selected='true']):hover {
+    color: var(--ink);
+  }
+  a.mk__row:hover {
+    background: var(--chalk-2);
+  }
+  a.mk__row:hover .mk__go {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .mk__row {
+    grid-template-columns: minmax(150px, 2fr) 1.2fr 0.9fr 1fr 28px;
+  }
+  .mk__c-range,
+  .mk__c-fund {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .mk__row {
+    grid-template-columns: minmax(0, 1.6fr) 1fr 0.9fr;
+    min-height: 66px;
+  }
+  .mk__c-vol,
+  .mk__go,
+  .mk__row--head > :last-child,
+  .mk__m i {
+    display: none;
+  }
+  .mk__tabs {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mk__tabs button {
+    flex: 1 0 auto;
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk__range i {
+    transition: none;
+  }
+}

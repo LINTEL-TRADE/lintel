@@ -1,0 +1,196 @@
+/* Biaya dan hadiah: tiga kartu warna berbeda (oranye, krem, gelap). */
+.rw {
+  padding: clamp(40px, 4vw, 80px) var(--pad) clamp(72px, 8vw, 150px);
+  scroll-margin-top: 60px;
+}
+
+.rw__grid {
+  margin-top: clamp(32px, 3.6vw, 64px);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 14px;
+}
+
+.rw__card {
+  border-radius: 26px;
+  padding: clamp(24px, 2.6vw, 46px);
+  min-width: 0;
+}
+
+.rw__card--hot {
+  grid-row: span 2;
+  background: var(--orange);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.rw__card--chalk {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.rw__card--ink {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.rw__k {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+
+.rw__k em {
+  font-style: normal;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+
+.rw__fees p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, 1vw, 18px) 0;
+}
+
+.rw__fees p + p {
+  border-top: 1px solid rgba(12, 12, 12, 0.28);
+}
+
+.rw__fees b,
+.rw__big {
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.rw__fees b {
+  font-size: clamp(64px, 8.6vw, 172px);
+}
+
+.rw__fees span {
+  font-size: clamp(16px, 1.3vw, 22px);
+  font-weight: 600;
+}
+
+.rw__big {
+  font-size: clamp(56px, 6vw, 120px);
+}
+
+.rw__big--hot {
+  color: var(--orange);
+}
+
+.rw__d {
+  margin-top: 12px;
+  max-width: 22em;
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.35;
+  opacity: 0.72;
+}
+
+.rw__card--board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 2.4vw, 44px);
+  align-items: center;
+}
+
+.rw__card--board .rw__big {
+  margin-top: clamp(14px, 1.6vw, 28px);
+}
+
+.board {
+  --rh: 52px;
+  position: relative;
+  height: calc(var(--rh) * var(--rows));
+}
+
+.board__row {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--rh);
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: transform 600ms var(--ease-in-out);
+}
+
+.board__row[data-you] {
+  background: var(--ink);
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+.board__rank {
+  opacity: 0.5;
+}
+
+.rw__ref {
+  margin-top: clamp(14px, 1.6vw, 28px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 36px);
+}
+
+/* Bagian oranye = 25% biaya yang kembali kepadamu. */
+.rw__split {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(241, 239, 234, 0.14);
+  overflow: hidden;
+}
+
+.rw__split i {
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-out) 250ms;
+}
+
+[data-in='1'] .rw__split i {
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .rw__grid {
+    grid-template-columns: 1fr;
+  }
+  .rw__card--hot {
+    grid-row: auto;
+  }
+  .rw__card--board {
+    grid-template-columns: 1fr;
+  }
+  .rw__fees b {
+    font-size: clamp(64px, 19vw, 150px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board__row,
+  .rw__split i {
+    transition: none;
+  }
+  .rw__split i {
+    transform: none;
+  }
+}

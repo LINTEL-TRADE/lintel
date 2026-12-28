@@ -1,0 +1,248 @@
+:root {
+  --flash-up: var(--up);
+  --flash-down: var(--down);
+  /* Satu layar penuh, tetapi dibatasi lebar agar tidak memanjang di mode "situs desktop" HP. */
+  --screen: clamp(560px, 100svh, 75vw);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --screen: max(100svh, 560px);
+  }
+}
+
+.hero {
+  position: relative;
+  height: var(--screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.hero__v {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(12, 12, 12, 0.6) 0%, rgba(12, 12, 12, 0) 20%),
+    linear-gradient(0deg, rgba(12, 12, 12, 0.92) 0%, rgba(12, 12, 12, 0.4) 36%, rgba(12, 12, 12, 0) 62%),
+    linear-gradient(90deg, rgba(12, 12, 12, 0.5) 0%, rgba(12, 12, 12, 0) 58%);
+}
+
+.hero__body {
+  padding: 0 var(--pad) clamp(24px, 3.4vw, 52px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+}
+
+.hero__h {
+  font-weight: 500;
+  font-stretch: 114%;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  font-size: min(8vw, 17svh);
+}
+
+.hero__l {
+  display: block;
+}
+
+.hero__sub {
+  margin-top: clamp(18px, 1.8vw, 30px);
+  max-width: 34em;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.4;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+.hero__cta {
+  margin-top: clamp(22px, 2vw, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__chain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.hero__chain img {
+  border-radius: 6px;
+}
+
+.hero__chain .num {
+  color: var(--chalk);
+  min-width: 10ch;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Pita harga langsung */
+.tk {
+  border-top: 1px solid var(--line);
+  background: rgba(12, 12, 12, 0.78);
+  overflow: hidden;
+}
+
+.tk__track {
+  display: flex;
+  width: max-content;
+  animation: tk 90s linear infinite;
+}
+
+.tk[data-run='0'] .tk__track {
+  animation-play-state: paused;
+}
+
+@keyframes tk {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tk__row {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk__row li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 clamp(18px, 1.6vw, 30px);
+  border-right: 1px solid var(--line);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tk__row b {
+  font-weight: 600;
+}
+
+.tk__p {
+  min-width: 7ch;
+  text-align: right;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tk:hover .tk__track {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__body {
+    grid-template-columns: 1fr;
+    padding-bottom: 22px;
+    gap: 6px;
+  }
+  .hero__h {
+    font-size: 13.4vw;
+    font-stretch: 108%;
+  }
+  .hero__chain {
+    height: 36px;
+    font-size: 13px;
+  }
+  .hero__cta .btn {
+    flex: 1 1 auto;
+  }
+  .tk__row li {
+    height: 52px;
+  }
+}
+
+/* Pembukaan kunjungan pertama: video, baris judul, sub, tombol, pita harga. */
+@keyframes line-in {
+  from {
+    clip-path: inset(-0.2em -0.1em 100% -0.1em);
+    transform: translateY(var(--rise, 16px));
+  }
+  to {
+    clip-path: inset(-0.2em -0.1em -0.25em -0.1em);
+    transform: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 8px));
+  }
+}
+
+[data-intro='first'] .hero__v {
+  animation: fade 600ms ease both;
+}
+[data-intro='first'] .hero__l--a {
+  animation: line-in 700ms var(--ease-out) 300ms both;
+}
+[data-intro='first'] .hero__l--b {
+  --rise: 12px;
+  animation: line-in 700ms var(--ease-out) 400ms both;
+}
+[data-intro='first'] .hero__sub {
+  animation: rise-in 500ms var(--ease-out) 560ms both;
+}
+[data-intro='first'] .hero__cta {
+  --rise: 6px;
+  animation: rise-in 450ms var(--ease-out) 640ms both;
+}
+[data-intro='first'] .hero__chain,
+[data-intro='first'] .tk {
+  animation: fade 400ms ease 900ms both;
+}
+
+[data-intro='repeat'] .hero__body,
+[data-intro='calm'] .hero__body,
+[data-intro='repeat'] .tk,
+[data-intro='calm'] .tk {
+  animation: fade 200ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk__track {
+    animation: none;
+  }
+  .tk__row[aria-hidden='true'] {
+    display: none;
+  }
+  .pulse {
+    animation: none;
+  }
+}

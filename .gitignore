@@ -1,0 +1,20 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and local files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Internal material (not part of the public repository)
+RANCANGAN.md
+deploy/
+docs/
+github/

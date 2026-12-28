@@ -1,0 +1,202 @@
+/* Penutup satu layar: sungai lava, satu ajakan, lalu footer tipis. */
+.end {
+  position: relative;
+  min-height: var(--screen);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.end__v {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.end__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--ink) 0%, rgba(12, 12, 12, 0.25) 26%, rgba(12, 12, 12, 0.2) 58%, rgba(12, 12, 12, 0.94) 100%),
+    radial-gradient(60% 46% at 50% 46%, rgba(12, 12, 12, 0.5), rgba(12, 12, 12, 0));
+}
+
+.end__mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 3.2vw, 56px);
+  padding: 120px var(--pad) 60px;
+  text-align: center;
+}
+
+.end__h {
+  font-weight: 500;
+  font-stretch: 114%;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  font-size: min(9.6vw, 19svh);
+  text-wrap: balance;
+}
+
+.ft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr);
+  gap: 32px clamp(24px, 5vw, 96px);
+  padding: 44px var(--pad) 28px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.72), var(--ink) 40%);
+}
+
+.ft__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ft__logo svg {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+
+.ft__tag {
+  max-width: 34ch;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.ft__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ft__cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft__h {
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.ft__cols a {
+  width: fit-content;
+  color: var(--dim);
+  transition: color 180ms ease;
+}
+
+.ft__base {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.ft__built {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+}
+
+.ft__built img {
+  border-radius: 50%;
+}
+
+.ft__copy {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.ft__risk {
+  grid-column: 1 / -1;
+  color: var(--faint);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Ikon sosial (X, GitHub, email). */
+.soc {
+  display: flex;
+  gap: 8px;
+}
+
+.soc a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.soc a:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ft__cols a:hover,
+  .soc a:hover {
+    color: var(--chalk);
+  }
+  .soc a:hover {
+    border-color: rgba(241, 239, 234, 0.4);
+  }
+}
+
+@media (max-width: 760px) {
+  .end__h {
+    font-size: 15vw;
+  }
+  .ft {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 36px;
+  }
+  .ft__cols {
+    gap: 18px 12px;
+  }
+  .ft__base {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .ft__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.soon {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 32px;
+  padding: 120px var(--pad) 60px;
+}

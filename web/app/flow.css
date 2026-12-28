@@ -1,0 +1,327 @@
+/* Alur dana: tiga stasiun berwarna dihubungkan rel, koin berjalan di atasnya. */
+.flow {
+  padding: clamp(72px, 8vw, 150px) var(--pad) clamp(56px, 6vw, 110px);
+}
+
+.flow__map {
+  --card: clamp(220px, 19vw, 320px);
+  margin-top: clamp(36px, 4vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 0.7fr) minmax(0, 1fr) minmax(90px, 0.7fr) minmax(0, 1.25fr);
+  align-items: start;
+}
+
+.st h3 {
+  margin-top: 22px;
+  font-size: clamp(19px, 1.5vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.st p {
+  margin-top: 6px;
+  max-width: 26em;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+
+.st__card {
+  height: var(--card);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.st__card--chalk {
+  background: var(--chalk);
+}
+
+.st__card--hot {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.st__card--ink {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  align-items: stretch;
+  padding: 0 clamp(16px, 1.6vw, 28px);
+}
+
+.st__wallets {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: clamp(14px, 1.4vw, 24px);
+}
+
+.st__wallets img {
+  width: clamp(44px, 3.6vw, 60px);
+  height: clamp(44px, 3.6vw, 60px);
+  object-fit: contain;
+}
+
+.st__chain {
+  border-radius: 18px;
+}
+
+.st__block {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.st__block .pulse {
+  background: var(--ink);
+}
+
+/* Rel dua jalur: atas menuju kanan (setor), bawah menuju kiri (tarik). */
+.flow__rail {
+  height: var(--card);
+  position: relative;
+}
+
+.rail {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+.rail__lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  height: 0;
+  border-top: 1px dashed rgba(241, 239, 234, 0.26);
+}
+
+.rail__lane--back {
+  top: 62%;
+}
+
+.rail__mv {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  animation: rail-x 4.8s linear infinite;
+}
+
+.rail__lane--back .rail__mv {
+  animation-direction: reverse;
+}
+
+.rail--data .rail__mv {
+  animation-duration: 2.4s;
+}
+
+.rail__mv > * {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+}
+
+.rail__blip {
+  left: -9px !important;
+  top: -2px !important;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--chalk);
+}
+
+.rail__lane--back .rail__blip {
+  background: var(--orange);
+}
+
+@keyframes rail-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rail-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.flow__map[data-run='0'] .rail__mv {
+  animation-play-state: paused;
+}
+
+.flow__back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(62% + 26px);
+  text-align: center;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* Buku order */
+.depth {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.depth__bar {
+  display: block;
+  height: clamp(7px, 0.62vw, 11px);
+  border-radius: 2px;
+  transform-origin: right center;
+  transform: scaleX(0.5);
+  transition: transform 900ms var(--ease-in-out);
+}
+
+.depth__bar--ask {
+  background: var(--down);
+  opacity: 0.8;
+}
+
+.depth__bar--bid {
+  background: var(--up);
+  opacity: 0.8;
+}
+
+.depth__mid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.depth__mid .num {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--chalk);
+}
+
+/* Dinding logo asli, dikelompokkan menurut fungsinya. */
+.wall {
+  margin-top: clamp(56px, 6vw, 110px);
+  display: grid;
+  grid-template-columns: 2fr 3fr 4fr;
+  gap: 0 clamp(16px, 2vw, 36px);
+}
+
+.wall__cells {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.wall__cells li {
+  height: clamp(84px, 7vw, 116px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 10px;
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wall__cells li + li {
+  border-left: 1px solid var(--line);
+}
+
+.wall__cells .coin {
+  border-radius: 0;
+  object-fit: contain;
+  background: none;
+}
+
+@media (max-width: 1100px) {
+  .wall {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .wall__cells li {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 900px) {
+  .flow__map {
+    --card: 230px;
+    grid-template-columns: 1fr;
+  }
+  .flow__rail {
+    height: 96px;
+  }
+  .rail {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  }
+  .rail__lane {
+    top: 0;
+    bottom: 0;
+    left: 38%;
+    right: auto;
+    width: 0;
+    height: auto;
+    border-top: 0;
+    border-left: 1px dashed rgba(241, 239, 234, 0.26);
+  }
+  .rail__lane--back {
+    top: 0;
+    left: 62%;
+  }
+  .rail__mv {
+    right: auto;
+    bottom: 0;
+    width: 0;
+    height: auto;
+    animation-name: rail-y;
+  }
+  .rail__blip {
+    left: -2px !important;
+    top: -9px !important;
+    width: 3px;
+    height: 18px;
+  }
+  .flow__back {
+    display: none;
+  }
+  .st p {
+    margin-bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__mv {
+    animation: none;
+    display: none;
+  }
+  .depth__bar {
+    transition: none;
+  }
+}

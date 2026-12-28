@@ -1,0 +1,897 @@
+/* Pilihan mode (Latihan / Live), langkah menyiapkan akun Live, dana Live, dan eksekusi swap/bridge. */
+
+/* Form yang lebih tinggi dari panelnya digulir, bukan dijepit. */
+.tt > * {
+  flex-shrink: 0;
+}
+
+.tt__modes {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(241, 239, 234, 0.06);
+}
+
+.tt__modes button {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--txt-2);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.tt__modes button:active {
+  transform: scale(0.96);
+}
+
+.tt__modes [aria-pressed='true'] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.tt__modes [aria-pressed='true'][data-m='testnet'] {
+  background: var(--orange);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tt__modes button:not([aria-pressed='true']):hover {
+    color: var(--chalk);
+  }
+}
+
+.tt__md {
+  margin-top: -4px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--txt-3);
+}
+
+.tn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--edge-2);
+  background: var(--panel-2);
+}
+
+.tn__h {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tn__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tn__steps li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 9px;
+  row-gap: 8px;
+  align-items: start;
+}
+
+.tn__steps li > div {
+  padding-top: 2px;
+}
+
+.tn__steps b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tn__steps small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--txt-2);
+}
+
+.tn__steps li > .btn {
+  grid-column: 2;
+  justify-self: start;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.tn__dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  border: 1px solid var(--edge-2);
+  color: var(--txt-3);
+}
+
+.tn__steps [data-state='now'] .tn__dot {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.tn__steps [data-state='done'] .tn__dot {
+  border-color: transparent;
+  background: rgba(125, 219, 163, 0.16);
+  color: var(--up);
+}
+
+.tn__steps [data-state='done'] b,
+.tn__steps [data-state='next'] b {
+  color: var(--txt-2);
+  font-weight: 500;
+}
+
+.tn__note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--txt-3);
+}
+
+.tn--funds {
+  gap: 12px;
+}
+
+.tn__bal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.tn__bal div {
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: var(--bg, rgba(0, 0, 0, 0.3));
+  border: 1px solid var(--edge);
+}
+
+.tn__bal dt {
+  font-size: 10.5px;
+  color: var(--txt-3);
+}
+
+.tn__bal dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+
+.tn--funds .tt__field .btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.tn--funds > .btn {
+  height: 32px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.ps__tn {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  border: 1px solid rgba(255, 91, 31, 0.4);
+}
+
+.dp .tn {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt__modes button {
+    transition: none;
+  }
+}
+
+.tn__geo {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--chalk);
+  background: rgba(255, 91, 31, 0.1);
+  border: 1px solid rgba(255, 91, 31, 0.35);
+}
+
+.tn__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(241, 239, 234, 0.06);
+}
+
+.tn__tabs button {
+  height: 30px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--txt-2);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.tn__tabs [aria-selected='true'] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.tn__toks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tn__toks button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--edge-2);
+  text-align: left;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.tn__toks button span {
+  min-width: 0;
+}
+
+.tn__toks b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tn__toks small {
+  display: block;
+  font-size: 10px;
+  color: var(--txt-3);
+}
+
+.tn__toks [aria-pressed='true'] {
+  border-color: var(--orange);
+  background: rgba(255, 91, 31, 0.08);
+}
+
+.tn__bal small {
+  font-size: 10.5px;
+  color: var(--txt-3);
+}
+
+.tn__go {
+  height: 40px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tn__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+}
+
+.tn__links a {
+  color: var(--orange);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tn__links a:hover {
+    text-decoration: underline;
+  }
+  .tn__toks button:not([aria-pressed='true']):hover {
+    border-color: rgba(241, 239, 234, 0.3);
+  }
+}
+
+/* Saldo + tombol Max di kotak swap/bridge. */
+.sw__bal {
+  margin-left: 10px;
+  font-size: 12px;
+  color: var(--orange);
+}
+
+/* Langkah eksekusi swap/bridge. */
+.xr {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(241, 239, 234, 0.03);
+}
+
+.xr__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xr__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.xr__steps li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  flex: none;
+}
+
+.xr__steps [data-state='now'] {
+  color: var(--chalk);
+}
+
+.xr__steps [data-state='now'] i {
+  border-color: var(--orange);
+  background: var(--orange);
+  animation: xr-pulse 1.2s ease-in-out infinite;
+}
+
+.xr__steps [data-state='done'] {
+  color: var(--dim);
+}
+
+.xr__steps [data-state='done'] i {
+  border-color: var(--up);
+  background: var(--up);
+}
+
+@keyframes xr-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.xr__ok {
+  font-size: 14px;
+  color: var(--up);
+}
+
+.xr__bad {
+  font-size: 14px;
+  color: var(--down);
+}
+
+.xr__tx {
+  font-size: 12.5px;
+  color: var(--orange);
+}
+
+.xr__btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xr__steps [data-state='now'] i {
+    animation: none;
+  }
+}
+
+/* Portfolio: pilihan Latihan/Live, langkah setup, riwayat setor/tarik. */
+.p2__modes {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  margin-bottom: 14px;
+}
+
+.p2__modes button {
+  height: 30px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.p2__setup {
+  max-width: 520px;
+}
+
+.p2__setlead {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.fh {
+  display: flex;
+  flex-direction: column;
+}
+
+.fh li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'side amt time'
+    'side st time';
+  column-gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.fh li > span {
+  grid-area: side;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(125, 219, 163, 0.12);
+  color: var(--up);
+}
+
+.fh li > span[data-side='-1'] {
+  background: rgba(255, 115, 97, 0.12);
+  color: var(--down);
+}
+
+.fh b {
+  grid-area: amt;
+  font-weight: 600;
+}
+
+.fh small:nth-of-type(1) {
+  grid-area: st;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.fh small:nth-of-type(2) {
+  grid-area: time;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* Papan peringkat dan referral dengan data asli. */
+.lb__empty {
+  padding: 28px 12px !important;
+  text-align: center;
+  color: var(--dim);
+  font-family: var(--sans);
+}
+
+.lb__me {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-style: normal;
+  font-size: 10.5px;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--orange);
+}
+
+.rf3__prog p {
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.rf3__prog i {
+  display: block;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: rgba(241, 239, 234, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.rf3__prog i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(var(--w, 0));
+}
+
+.rf3__wait {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+/* Halaman admin pemilik. */
+.adm__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.adm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.adm .btn {
+  align-self: flex-start;
+}
+
+.adm__d {
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.adm__now {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.adm__chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm__f {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.adm__f span {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.adm__f input {
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--chalk);
+  font-size: 14px;
+  outline: none;
+}
+
+.adm__f input:focus {
+  border-color: var(--orange);
+}
+
+.adm__err {
+  font-size: 12.5px;
+  color: var(--down);
+}
+
+/* Menu samping untuk HP (geser untuk membuka/menutup); dibuka dari tombol dompet. */
+.md {
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.md__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 380ms ease,
+    visibility 0s linear 380ms;
+}
+
+.md[data-open='1'] .md__bg {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 380ms ease;
+}
+
+.md__panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 91;
+  width: min(86vw, 340px);
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-2);
+  border-left: 1px solid var(--line);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.45);
+  transform: translateX(102%);
+  transition: transform 420ms var(--ease-drawer);
+  touch-action: pan-y;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.md[data-open='1'] .md__panel {
+  transform: translateX(0);
+}
+
+.md__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.md__logo svg {
+  display: block;
+  width: 88px;
+  height: auto;
+}
+
+.md__x {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--dim);
+}
+
+.md__wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(241, 239, 234, 0.03);
+}
+
+.md__who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.md__who img {
+  border-radius: 8px;
+}
+
+.md__who div {
+  flex: 1;
+  min-width: 0;
+}
+
+.md__who small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.md__who b {
+  display: block;
+  font-size: 15px;
+}
+
+.md__wbtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.md__wbtns .btn,
+.md__conn {
+  height: 36px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.md__dis {
+  color: var(--down);
+  border-color: rgba(255, 115, 97, 0.4);
+}
+
+.md__nav {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 10px 18px;
+}
+
+.md__one,
+.md__grp a {
+  display: block;
+  padding: 10px 10px;
+  border-radius: 8px;
+  transition: background-color 140ms ease;
+}
+
+.md__one {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.md__grp {
+  margin-top: 8px;
+}
+
+.md__h {
+  padding: 10px 10px 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.md__grp b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.md__grp small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.md__nav [aria-current='page'] {
+  background: rgba(255, 91, 31, 0.12);
+  color: var(--orange);
+}
+
+.md__nav [aria-current='page'] small {
+  color: rgba(255, 91, 31, 0.7);
+}
+
+.md__nav a:active {
+  background: rgba(241, 239, 234, 0.06);
+}
+
+.md__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.md__chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.md__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.md__lang {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(241, 239, 234, 0.06);
+}
+
+.md__lang button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.md__lang [aria-pressed='true'] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+/* Ikon menu di tombol dompet hanya tampil di HP. */
+.wb__menuico {
+  display: none;
+  margin-left: 2px;
+  color: var(--dim);
+}
+
+/* Sebelum dompet tersambung: tombol ≡ kecil di sebelah Connect wallet (hanya HP). */
+.wb__menubtn {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--edge-2);
+  color: var(--chalk);
+  transition: transform 140ms var(--ease-out);
+}
+
+.wb__menubtn:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 899px) {
+  .wb__menuico {
+    display: block;
+  }
+  .wb__menubtn {
+    display: grid;
+  }
+}
+
+@media (min-width: 900px) {
+  .md {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md__panel,
+  .md__bg,
+  .md[data-open='1'] .md__bg {
+    transition: none;
+  }
+}
+
+/* Swap/Bridge di HP: label di atas, pilihan token di bawahnya (tidak saling tindih). */
+.sw__usd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+}
+
+.br__chains img.coin,
+.sw__tokens img.coin {
+  border-radius: 50%;
+}
+
+@media (max-width: 560px) {
+  .sw__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .sw__row .sw__tokens {
+    width: 100%;
+  }
+  .sw__bal {
+    margin-left: auto;
+  }
+}
+
+/* Logo Ethereum berwarna abu-abu gelap: beri lingkaran terang supaya terbaca di latar hitam. */
+img.coin[src$='eth.svg'],
+.coin[src$='eth.svg'] {
+  background: #ece9e2;
+  padding: 2px;
+}

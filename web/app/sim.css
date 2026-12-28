@@ -1,0 +1,199 @@
+/* Simulasi naik/turun: teks dan kendali di kiri, grafik menempel sampai tepi kanan. */
+.sim {
+  display: grid;
+  grid-template-columns: minmax(340px, 36%) 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.sim__left {
+  padding: clamp(72px, 8vw, 150px) clamp(20px, 3vw, 56px) clamp(56px, 6vw, 110px) var(--pad);
+  display: flex;
+  flex-direction: column;
+}
+
+.sim__ctl {
+  margin-top: clamp(28px, 3vw, 52px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sim__side,
+.sim__lev {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ink-3);
+}
+
+.sim__side button,
+.sim__lev button {
+  height: 44px;
+  min-width: 52px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--dim);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.sim__side button {
+  min-width: 84px;
+}
+
+.sim__lev button {
+  font-family: var(--mono);
+  padding: 0 12px;
+}
+
+.sim__side button:active,
+.sim__lev button:active {
+  transform: scale(0.97);
+}
+
+.sim__side button[aria-pressed='true'][data-side='long'] {
+  background: var(--up);
+  color: var(--ink);
+}
+
+.sim__side button[aria-pressed='true'][data-side='short'] {
+  background: var(--down);
+  color: var(--ink);
+}
+
+.sim__lev button[aria-pressed='true'] {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.sim__out {
+  margin-top: clamp(28px, 3vw, 52px);
+}
+
+.sim__k {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.sim__k em {
+  font-style: normal;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--down);
+  color: var(--ink);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.sim__out[data-dead='1'] .sim__k em {
+  opacity: 1;
+}
+
+.sim__pnl {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: clamp(44px, 4.6vw, 84px);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: var(--up);
+}
+
+.sim__out[data-sign='down'] .sim__pnl {
+  color: var(--down);
+}
+
+.sim__pct {
+  font-size: 0.34em;
+  letter-spacing: -0.02em;
+}
+
+.sim__stats {
+  margin: clamp(20px, 2vw, 32px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 clamp(20px, 2.4vw, 44px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.sim__stats dt {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.sim__stats dd {
+  margin: 4px 0 0;
+  font-size: clamp(15px, 1.1vw, 19px);
+}
+
+.sim__liq {
+  color: var(--down);
+}
+
+.sim__note {
+  margin-top: auto;
+  padding-top: 28px;
+  max-width: 34em;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+.sim__chart {
+  position: relative;
+  min-height: 520px;
+  border-left: 1px solid var(--line);
+  background: var(--ink-2);
+}
+
+.sim__chart canvas {
+  position: absolute;
+  inset: clamp(24px, 3vw, 56px) 0 clamp(16px, 2vw, 36px) 0;
+  width: 100%;
+  height: calc(100% - clamp(24px, 3vw, 56px) - clamp(16px, 2vw, 36px));
+  font-family: var(--mono);
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sim__side button:not([aria-pressed='true']):hover,
+  .sim__lev button:not([aria-pressed='true']):hover {
+    color: var(--chalk);
+  }
+}
+
+@media (max-width: 900px) {
+  .sim {
+    grid-template-columns: 1fr;
+  }
+  .sim__left {
+    padding: 72px var(--pad) 28px;
+  }
+  .sim__note {
+    margin-top: 0;
+  }
+  .sim__chart {
+    min-height: 0;
+    height: 340px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
